@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yamini M K — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --accent: #c8a96e;
+    --accent2: #7f9cf5;
+    --text: #e8e6e0;
+    --muted: #7a7888;
+    --light: #bfbdc8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 0.82rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -30%; right: -10%;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(200,169,110,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -20%; left: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(127,156,245,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; animation: fadeUp 0.9s ease both; }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--light);
+    max-width: 580px; margin-bottom: 0.8rem;
+  }
+  .hero-desc { color: var(--muted); max-width: 560px; font-size: 0.93rem; margin-bottom: 2.4rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.8rem 2rem;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px; transition: all 0.25s;
+  }
+  .btn-primary { background: var(--accent); color: #0a0a0f; }
+  .btn-primary:hover { background: #d4b87a; }
+  .btn-outline { border: 1px solid var(--border); color: var(--light); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    margin-top: 3.5rem; padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: left; }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 700; color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 2.8rem;
+  }
+  .divider {
+    width: 40px; height: 2px;
+    background: var(--accent); margin: 0.8rem 0 2.8rem;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--light); font-size: 0.97rem; margin-bottom: 1.2rem; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+  .about-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .detail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+  }
+  .detail-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.3rem; }
+  .detail-val { font-size: 0.88rem; color: var(--text); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    border-radius: 4px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem; color: var(--text);
+  }
+  .skill-cat { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--light);
+    font-size: 0.72rem; padding: 0.2rem 0.7rem;
+    border-radius: 2px; letter-spacing: 0.05em;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1.8rem 2rem;
+    border-radius: 4px;
+    transition: border-color 0.25s;
+  }
+  .exp-card:hover { border-left-color: var(--accent2); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--text);
+  }
+  .exp-period {
+    font-size: 0.75rem; color: var(--accent);
+    background: rgba(200,169,110,0.08);
+    border: 1px solid rgba(200,169,110,0.2);
+    padding: 0.2rem 0.8rem; border-radius: 2px;
+  }
+  .exp-company { font-size: 0.82rem; color: var(--accent2); margin-bottom: 1rem; font-weight: 500; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    color: var(--light); font-size: 0.9rem; padding: 0.3rem 0;
+    padding-left: 1.2rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--accent); font-size: 1rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .proj-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+  .proj-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; color: var(--muted);
+    letter-spacing: 0.1em; margin-bottom: 0.4rem;
+  }
+  .proj-type {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--accent2); margin-bottom: 0.5rem;
+  }
+  .proj-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-weight: 700; margin-bottom: 0.8rem;
+  }
+  .proj-desc { color: var(--muted); font-size: 0.88rem; flex: 1; margin-bottom: 1.5rem; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .proj-tag {
+    background: rgba(127,156,245,0.07);
+    border: 1px solid rgba(127,156,245,0.2);
+    color: var(--accent2);
+    font-size: 0.7rem; padding: 0.2rem 0.7rem; border-radius: 2px;
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1.8rem;
+    border-radius: 4px;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.25s;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .cert-name { font-weight: 500; font-size: 0.93rem; color: var(--text); margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.76rem; color: var(--muted); }
+
+  /* EDUCATION */
+  .edu-list { display: flex; flex-direction: column; gap: 1.4rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 0.5rem 2rem; align-items: start;
+  }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem;
+  }
+  .edu-school { font-size: 0.85rem; color: var(--light); margin-bottom: 0.3rem; }
+  .edu-honours { font-size: 0.78rem; color: var(--accent); }
+  .edu-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--accent);
+    text-align: right;
+  }
+  .edu-period { font-size: 0.75rem; color: var(--muted); text-align: right; }
+
+  /* CONTACT */
+  .contact-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3.5rem;
+    border-radius: 4px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none; color: var(--light);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link-icon { font-size: 1.1rem; }
+  .contact-intro { font-size: 0.93rem; color: var(--light); line-height: 1.8; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; padding: 2rem; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-score, .edu-period { text-align: left; }
+    .stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Yamini M K</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Open to Opportunities</span>
+    <h1>Yamini <em>M K</em></h1>
+    <p class="hero-sub">Software Developer &amp; Cybersecurity Enthusiast</p>
+    <p class="hero-desc">B.E. Computer Science student specialising in AI &amp; ML at Rathinam Technical Campus, Coimbatore — building secure, scalable full-stack applications.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="mailto:yamini.0954@gmail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-val">9.43</div><div class="stat-label">CGPA</div></div>
+      <div class="stat-item"><div class="stat-val">2</div><div class="stat-label">Internships</div></div>
+      <div class="stat-item"><div class="stat-val">4</div><div class="stat-label">Projects</div></div>
+      <div class="stat-item"><div class="stat-val">5+</div><div class="stat-label">Certifications</div></div>
+      <div class="stat-item"><div class="stat-val">88%</div><div class="stat-label">HSC Score</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+  <p class="section-label">01 &mdash; About</p>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a motivated technology enthusiast currently pursuing <strong>B.E. in Computer Science Engineering (AI &amp; ML)</strong> with Honours in Cybersecurity at Rathinam Technical Campus, Coimbatore.</p>
+      <p>With hands-on experience in <strong>Java, Spring Boot, JSP</strong>, and <strong>MySQL</strong>, I build full-stack web applications that are both functional and secure. My interest in cybersecurity drives me to write code with security best practices in mind.</p>
+      <p>I've completed internships in both <strong>web development</strong> and <strong>cybersecurity</strong>, and hold certifications from AWS, Google, NPTEL, and Cisco — giving me a well-rounded perspective across software and security domains.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-card"><div class="detail-label">Location</div><div class="detail-val">Coimbatore, Tamil Nadu</div></div>
+      <div class="detail-card"><div class="detail-label">Degree</div><div class="detail-val">B.E. CSE (AI &amp; ML)</div></div>
+      <div class="detail-card"><div class="detail-label">Honours</div><div class="detail-val">Cybersecurity</div></div>
+      <div class="detail-card"><div class="detail-label">Email</div><div class="detail-val">yamini.0954@gmail.com</div></div>
+      <div class="detail-card"><div class="detail-label">Phone</div><div class="detail-val">+91 9342880954</div></div>
+      <div class="detail-card"><div class="detail-label">Status</div><div class="detail-val">Open to Opportunities</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="fade-in">
+  <p class="section-label">02 &mdash; Skills</p>
+  <h2 class="section-title">What I Know</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Backend Development</div>
+      <div class="skill-cat">Server-side &amp; APIs</div>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Java Servlets</span><span class="tag">JSP</span><span class="tag">REST APIs</span><span class="tag">Spring Data JPA</span><span class="tag">MVC</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Frontend Development</div>
+      <div class="skill-cat">UI &amp; Web</div>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive Design</span><span class="tag">Cross-browser</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-name">Cybersecurity</div>
+      <div class="skill-cat">Security &amp; Analysis</div>
+      <div class="tags"><span class="tag">Network Security</span><span class="tag">Vulnerability Assessment</span><span class="tag">Pen Testing</span><span class="tag">Threat Analysis</span><span class="tag">jBCrypt</span><span class="tag">Bash Scripting</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Database &amp; Cloud</div>
+      <div class="skill-cat">Data &amp; Infrastructure</div>
+      <div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">JDBC</span><span class="tag">AWS</span><span class="tag">Apache Tomcat</span><span class="tag">Python</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-name">Tools &amp; IDEs</div>
+      <div class="skill-cat">Dev Environment</div>
+      <div class="tags"><span class="tag">VS Code</span><span class="tag">GitHub</span><span class="tag">Eclipse IDE</span><span class="tag">Postman</span><span class="tag">XAMPP</span><span class="tag">Linux</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Soft Skills</div>
+      <div class="skill-cat">People &amp; Mindset</div>
+      <div class="tags"><span class="tag">Teamwork</span><span class="tag">Leadership</span><span class="tag">Adaptability</span><span class="tag">Problem-Solving</span><span class="tag">Time Management</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <p class="section-label">03 &mdash; Experience</p>
+  <h2 class="section-title">Where I've Worked</h2>
+  <div class="divider"></div>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Cybersecurity Intern</div>
+        <span class="exp-period">Oct 2025 – Nov 2025</span>
+      </div>
+      <div class="exp-company">InternBoot</div>
+      <ul class="exp-bullets">
+        <li>Practiced beginner-level penetration testing and documented findings in structured reports.</li>
+        <li>Identified basic vulnerabilities and suggested remediation steps.</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Cybersecurity Intern</div>
+        <span class="exp-period">Sep 2025 – Oct 2025</span>
+      </div>
+      <div class="exp-company">InternPE</div>
+      <ul class="exp-bullets">
+        <li>Assisted in identifying basic security vulnerabilities and understanding network security concepts.</li>
+        <li>Gained practical exposure to cybersecurity practices for improving system protection.</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Web Development Intern</div>
+        <span class="exp-period">Jul 2025 – Aug 2025</span>
+      </div>
+      <div class="exp-company">Codebind Technologies</div>
+      <ul class="exp-bullets">
+        <li>Developed responsive web pages using HTML and CSS with a focus on clean design.</li>
+        <li>Ensured cross-browser compatibility and improved user interface usability.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+  <p class="section-label">04 &mdash; Projects</p>
+  <h2 class="section-title">What I've Built</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-num">01</div>
+      <div class="proj-type">Full Stack</div>
+      <div class="proj-name">Nearby Help Community</div>
+      <p class="proj-desc">A full-stack community help platform built with HTML, CSS, Java, and Spring Boot. Features RESTful APIs with Spring Data JPA, MySQL integration for CRUD operations, tested via Postman, and MVC architecture for scalable design.</p>
+      <div class="proj-tags"><span class="proj-tag">Spring Boot</span><span class="proj-tag">Java</span><span class="proj-tag">MySQL</span><span class="proj-tag">REST API</span><span class="proj-tag">Spring Data JPA</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <div class="proj-type">Full Stack</div>
+      <div class="proj-name">Skill Exchange Platform</div>
+      <p class="proj-desc">A peer-to-peer skill sharing and collaborative learning platform. Built with JSP, HTML, CSS, and Java Servlets. Includes secure authentication using jBCrypt, MySQL via JDBC, and deployed on Apache Tomcat.</p>
+      <div class="proj-tags"><span class="proj-tag">JSP</span><span class="proj-tag">Java Servlets</span><span class="proj-tag">MySQL/JDBC</span><span class="proj-tag">jBCrypt</span><span class="proj-tag">Apache Tomcat</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <div class="proj-type">Cybersecurity</div>
+      <div class="proj-name">SOC Dashboard</div>
+      <p class="proj-desc">A real-time Security Operations Center dashboard to monitor security events, alerts, and system performance. Features dynamic charts and metrics for threat analysis and vulnerability tracking, simulating real-world security monitoring.</p>
+      <div class="proj-tags"><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Data Visualization</span><span class="proj-tag">Security</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">04</div>
+      <div class="proj-type">Scripting</div>
+      <div class="proj-name">Health Monitoring System</div>
+      <p class="proj-desc">A Bash-scripted system health monitor tracking CPU, memory, disk usage, and uptime. Includes automated alerts for abnormal conditions, enhancing skills in system administration and real-time monitoring.</p>
+      <div class="proj-tags"><span class="proj-tag">Bash</span><span class="proj-tag">Linux</span><span class="proj-tag">System Admin</span><span class="proj-tag">Automation</span><span class="proj-tag">Alerting</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="fade-in">
+  <p class="section-label">05 &mdash; Certifications</p>
+  <h2 class="section-title">What I've Earned</h2>
+  <div class="divider"></div>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-icon">☁️</div><div><div class="cert-name">AWS Certified Cloud Practitioner</div><div class="cert-issuer">Amazon Web Services</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🔒</div><div><div class="cert-name">Google Cybersecurity Certificate</div><div class="cert-issuer">Coursera / Google</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🌐</div><div><div class="cert-name">Networking Fundamentals</div><div class="cert-issuer">Cisco</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📡</div><div><div class="cert-name">Cloud Computing &amp; Distributed Systems</div><div class="cert-issuer">NPTEL (Elite)</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🛡️</div><div><div class="cert-name">Cyber Security &amp; Privacy</div><div class="cert-issuer">NPTEL (Elite)</div></div></div>
+    <div class="cert-card"><div class="cert-icon">☕</div><div><div class="cert-name">Java — Mastering the Fundamentals</div><div class="cert-issuer">Scaler</div></div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="fade-in">
+  <p class="section-label">06 &mdash; Education</p>
+  <h2 class="section-title">My Academic Journey</h2>
+  <div class="divider"></div>
+  <div class="edu-list">
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">B.E. Computer Science &amp; Engineering (AI &amp; ML)</div>
+        <div class="edu-school">Rathinam Technical Campus, Coimbatore</div>
+        <div class="edu-honours">Honours: Cybersecurity</div>
+      </div>
+      <div>
+        <div class="edu-score">9.43</div>
+        <div class="edu-period">Sep 2023 – Present</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">HSC — Class XII</div>
+        <div class="edu-school">Sree Saravana Niketan Matric Higher Secondary School, Erode</div>
+      </div>
+      <div>
+        <div class="edu-score">88%</div>
+        <div class="edu-period">Jun 2022 – Apr 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <p class="section-label">07 &mdash; Contact</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <div class="divider"></div>
+  <div class="contact-wrap">
+    <div>
+      <p class="contact-intro">I'm actively looking for entry-level roles in <strong>software development</strong> or <strong>cybersecurity</strong>. I bring a strong academic record, hands-on project experience, and industry-relevant certifications.<br><br>Feel free to reach out — I'd love to connect and discuss opportunities.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:yamini.0954@gmail.com" class="contact-link"><span class="contact-link-icon">📧</span> yamini.0954@gmail.com</a>
+      <a href="tel:+919342880954" class="contact-link"><span class="contact-link-icon">📱</span> +91 9342880954</a>
+      <a href="https://linkedin.com/in/yamini-m-k-1b41492b9" class="contact-link" target="_blank"><span class="contact-link-icon">💼</span> LinkedIn Profile</a>
+      <a href="https://github.com/yaminimk15" class="contact-link" target="_blank"><span class="contact-link-icon">🐙</span> GitHub — yaminimk15</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>Designed &amp; built by Yamini M K &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp; Coimbatore, Tamil Nadu</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
